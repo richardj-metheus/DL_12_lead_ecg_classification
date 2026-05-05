@@ -1,0 +1,28 @@
+# Training configuration — xresnet1d101 + ECA (Efficient Channel Attention)
+model_name: "xresnet1d101_eca"
+
+training:
+  epochs: 50
+  batch_size: 64
+  learning_rate: 1.5e-3
+  weight_decay: 1.0e-4
+  scheduler: "onecycle"
+  warmup_pct: 0.1
+  early_stopping_patience: 10
+  num_workers: 4
+  mixed_precision: true
+  grad_clip: 1.0
+
+loss:
+  type: "bce_with_logits"
+  pos_weight: null
+
+model:
+  num_classes: 5
+
+mlflow:
+  experiment: "ecg-classification"
+  log_model: true
+  tags:
+    team: "arrhythmia-analytics"
+    dataset: "ptb-xl"

@@ -1,0 +1,34 @@
+model_name: "lstm_attention" # registry key used in src/models/registry.py
+seed: 42
+
+training:
+  epochs: 50
+  batch_size: 64
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: "onecycle" #cosine # Cosine might be better here
+  warmup_pct: 0.1
+  early_stopping_patience: 10
+  num_workers: 4
+  mixed_precision: true
+
+loss:
+  type: "bce_with_logits" #
+  pos_weight: null # We have this already
+
+model:
+  input_size: 12
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+  bidirectional: true
+  classifier_hidden_dim: 128
+  num_classes: 5
+
+mlflow:
+  experiment: "ecg-classification"
+  log_model: true
+  log_every_n_steps: 10
+  tags:
+    team: "arrhythmia-analytics"
+    dataset: "ptb-xl"

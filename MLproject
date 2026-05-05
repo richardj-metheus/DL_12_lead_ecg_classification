@@ -1,0 +1,42 @@
+name: arrhythmia-analytics
+
+conda_env: conda.yaml
+
+entry_points:
+
+  collect:
+    parameters:
+      data_dir:    {type: path,   default: "data/raw"}
+      sampling_rate: {type: int,  default: 100}
+    command: "python src/data/collect.py --data-dir {data_dir} --sampling-rate {sampling_rate}"
+
+  featurize:
+    parameters:
+      raw_dir:     {type: path,   default: "data/raw"}
+      out_dir:     {type: path,   default: "data/processed"}
+      sampling_rate: {type: int,  default: 100}
+      config:      {type: path,   default: "configs/features.yaml"}
+    command: "python src/features/featurize.py --raw-dir {raw_dir} --out-dir {out_dir} --sampling-rate {sampling_rate} --config {config}"
+
+  train:
+    parameters:
+      model_name:  {type: string, default: "lstm"}
+      config:      {type: path,   default: "configs/train.yaml"}
+      data_dir:    {type: path,   default: "data/processed"}
+      experiment:  {type: string, default: "ecg-classification"}
+      run_name:    {type: string, default: ""}
+    command: "python src/models/train.py --model-name {model_name} --config {config} --data-dir {data_dir} --experiment {experiment} --run-name {run_name}"
+
+  evaluate:
+    parameters:
+      run_id:      {type: string}
+      data_dir:    {type: path,   default: "data/processed"}
+      split:       {type: string, default: "test"}
+    command: "python src/models/evaluate.py --run-id {run_id} --data-dir {data_dir} --split {split}"
+
+  infer:
+    parameters:
+      model_uri:   {type: string}
+      input_path:  {type: path}
+      output_path: {type: path,   default: "artifacts/predictions.csv"}
+    command: "python src/inference/infer.py --model-uri {model_uri} --input-path {input_path} --output-path {output_path}"

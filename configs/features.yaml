@@ -1,0 +1,20 @@
+sampling_rate: 100 # 100 or 500 Hz -- Start with 100 because 500 is too large for our compute and timelines
+target_length: 1000 # samples per lead (10s @ 100Hz)
+num_leads: 12
+
+normalization:
+  method: "z-score" # options: z-score, min-max, none
+
+splits: # these are from Strodthoff
+  train: 0.7
+  val:   0.15
+  test:  0.15
+  stratify: true
+  random_seed: 42
+
+superclasses:
+  - NORM
+  - MI
+  - STTC
+  - CD
+  - HYP
